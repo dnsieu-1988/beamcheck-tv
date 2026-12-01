@@ -14,6 +14,23 @@ jobs:
       - name: Test Wi-Fi outcome classification
         run: bash test.sh
       - name: Install Android SDK components
-        run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+        shell: bash
+        run: |
+          sdk="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-$RUNNER_TEMP/android-sdk}}"
+          mkdir -p "$sdk"
+          manager="$sdk/cmdline-tools/latest/bin/sdkmanager"
+          if [[ ! -x "$sdk/build-tools/35.0.0/aapt2" || ! -f "$sdk/platforms/android-35/android.jar" ]]; then
+            if [[ ! -x "$manager" ]]; then
+              tools="$(mktemp -d)"
+              curl --fail --silent --show-error --location --retry 3 \
+                https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip \
+                -o "$tools/cli.zip"
+              unzip -q "$tools/cli.zip" -d "$tools"
+              manager="$tools/cmdline-tools/bin/sdkmanager"
+            fi
+            "$manager" --sdk_root="$sdk" --licenses < <(yes)
+            "$manager" --sdk_root="$sdk" 'platforms;android-35' 'build-tools;35.0.0'
+          fi
+          printf 'ANDROID_SDK_ROOT=%s\n' "$sdk" >> "$GITHUB_ENV"
       - name: Build and verify preview APK
         run: bash build.sh
