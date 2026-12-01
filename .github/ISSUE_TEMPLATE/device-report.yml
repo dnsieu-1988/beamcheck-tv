@@ -1,0 +1,23 @@
+name: Device compatibility report
+description: Share an offline diagnostic result for a TV or projector.
+title: "[Device] "
+body:
+  - type: input
+    id: device
+    attributes:
+      label: Device model and Android version
+      placeholder: "Wanbo T2 Max Original, Android 9"
+    validations:
+      required: true
+  - type: textarea
+    id: observations
+    attributes:
+      label: What happened?
+      description: Tell us which checks you ran and what appeared on screen.
+    validations:
+      required: true
+  - type: textarea
+    id: report
+    attributes:
+      label: Optional report or photo
+      description: Review the attachment first. Leave out serial numbers, network names and anything personal that appears in a photo.
