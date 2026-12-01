@@ -4,7 +4,7 @@
 
 When a projector’s Wi‑Fi switch turns itself off, a blank MAC field gives you little to work with. BeamCheck records what Android reports, shows the results on the TV, and exports a plain-text report. A remote and a way to sideload the APK are enough to get started.
 
-[Download the preview APK](https://github.com/dnsieu-1988/beamcheck-tv/releases/latest) · [Tiếng Việt](README.vi.md) · [Report a device result](https://github.com/dnsieu-1988/beamcheck-tv/issues/new?template=device-report.yml)
+[Download the preview APK](https://github.com/dnsieu-1988/beamcheck-tv/releases/tag/v0.1.0-preview) · [Tiếng Việt](README.vi.md) · [Report a device result](https://github.com/dnsieu-1988/beamcheck-tv/issues/new?template=device-report.yml)
 
 ## What you can check
 

@@ -4,7 +4,7 @@
 
 BeamCheck bắt đầu từ ca Wanbo T2 Max có công tắc Wi‑Fi tự tắt và không xuất được Bug Report. App ghi lại trạng thái Android trả về, hiện kết quả ngay trên màn chiếu và xuất báo cáo dạng văn bản.
 
-[Tải APK thử nghiệm](https://github.com/dnsieu-1988/beamcheck-tv/releases/latest) · [English](README.md)
+[Tải APK thử nghiệm](https://github.com/dnsieu-1988/beamcheck-tv/releases/tag/v0.1.0-preview) · [English](README.md)
 
 ## Cách dùng
 
